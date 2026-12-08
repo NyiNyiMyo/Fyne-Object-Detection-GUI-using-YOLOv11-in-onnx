@@ -1,0 +1,18 @@
+cd yolo-det
+go mod init makers-yolo
+go get fyne.io/fyne/v2@latest github.com/yalue/onnxruntime_go golang.org/x/image                     
+go mod tidy
+setx FFMPEG_PATH "C:\Users\User\Downloads\go works\ffmpeg-master-latest-win64-lgpl\ffmpeg-master-latest-win64-lgpl\bin\ffmpeg.exe"
+
+go run . 
+go build -ldflags "-H windowsgui" 
+
+$env:ANDROID_NDK_HOME="$env:LOCALAPPDATA\Android\Sdk\ndk\27.0.12077973"  
+fyne package -os android -app-id com.makers.yolo
+
+if needed, 
+
+gcc --version 
+$env:CGO_ENABLED="1"  
+go run main.go 
+
